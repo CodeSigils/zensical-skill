@@ -1,6 +1,6 @@
 # Current research state
 
-Reviewed: 2026-11-22.
+Reviewed: 2026-12-02.
 
 This file owns what the project currently knows to be true. Its current claims
 are reviewed on the date above unless an item gives a more specific date. A
@@ -90,9 +90,11 @@ commands, configuration, and supported features must be verified separately.
   `tests/scenario-env/pyproject.toml`).
 - Three CI jobs are wired into the repository: the commit-message policy, the
   scenario suite, and a job running the instruction-contract self-test, the
-  site-hygiene preflight, the README inventory self-test, the README inventory
-  check, and `ruff check .`. All local scripts share one exit contract: 0
-  clean, 1 findings, 2 could not run.
+  runtime-contract self-test, the runtime contract, the site-hygiene preflight,
+  the README inventory self-test, the README inventory check, and `ruff check .`.
+  All local scripts share one exit contract: 0 clean, 1 findings, 2 could not
+  run. CodeQL appears as a dynamic/default-setup check on pull requests; it is
+  currently informational/non-required (see CI and maintenance policy below).
 - The independent scenario suite covers tab rendering, reproducible
   accessibility findings, the deployment-instruction contract, and
   non-root deployment and sitemap output; it is not a complete site or WCAG
@@ -168,6 +170,15 @@ registry.
 
 Evidence and measurements for these statements are in
 `docs/reports/2026-09-26-governance-recommendations-applied.md`.
+
+## CI and maintenance policy (2026-12-02)
+
+Checked 2026-12-02 against live repository settings, branch protection, workflow files, and PR #24.
+
+- **Required checks / CodeQL**: `validate.yml` is the only workflow-managed CI. Branch protection on `main` requires `commit-policy`, `scenarios`, and `payload-checks` (GitHub Actions app). CodeQL appears as a dynamic/default-setup check on pull requests (NEUTRAL observed on PR #24) and is currently informational/non-required. This is intentional for the current single-maintainer, low-volume skill repository; if CodeQL becomes a required gate, make it an explicit workflow/protection decision and document the required check context.
+- **Branch protection / review policy**: Classic branch protection on `main` has `strict=false`, no required pull-request reviews, no conversation resolution requirement, no linear-history requirement, no required signatures, and `enforce_admins=false`; force pushes/deletions are disabled. Rulesets API returned none. This is an intentional lightweight policy for a single-maintainer, low-volume skill repository, not a claim of full enforcement or review policy. Revisit if collaborator/release risk changes.
+- **Dependency automation coverage**: Dependabot covers `github-actions` (`/`) and `uv` (`/tests/scenario-env`) with weekly Monday 06:00 UTC schedule, 7-day cooldown, open PR limit 5, and minor/patch grouping. Workflow-embedded tool pins (for example `uv` and `ruff` versions in `validate.yml`) are not covered by Dependabot and remain manual refresh points; handle them deliberately when refreshing CI tooling.
+- **Repository hygiene**: `delete_branch_on_merge` is currently disabled at repository settings; branch cleanup is manual. Auto-merge is disabled. These are observed settings, not required policy changes.
 
 ## Research-source priority
 

@@ -10,7 +10,7 @@ affected gate when status, evidence, sequencing, scope, or a deferred decision
 changes; otherwise record that the roadmap was intentionally left unchanged.
 Review-only evidence must not be described as implementation.
 
-Reviewed: 2026-11-22.
+Reviewed: 2026-12-02.
 
 Planning documents: [documentation index](README.md) for the read-first matrix,
 [vision](vision.md) for boundaries and quality criteria,
@@ -503,9 +503,11 @@ assertions use only portable shell tools (`grep`, `python3`, `awk`, `cp`,
   routing. Do not add a second agent, autonomous research, score, mandatory
   checklist, or parallel source registry unless repeated evidence shows that it
   changes an agent decision and a maintainer owns it.
-- Automated version-freshness detection (for example a Dependabot flow for the
-  `tests/scenario-env` uv project) while the pin-bump evidence gate remains the
-  manual contract.
+- Automated version-freshness detection for workflow-embedded tool pins (for
+  example `uv` and `ruff` versions in `validate.yml`) and broader scenario-env
+  refresh policy. Dependabot now covers `uv` updates for `tests/scenario-env`;
+  the pin-bump evidence gate remains the manual contract before raising the
+  committed scenario pin.
 - Link checking beyond Zensical's native internal-link and anchor validation,
   until a second independent site shows the same workflow and a bounded scenario
   can prove the behavior. Zensical itself defines no link check, so this is
