@@ -67,7 +67,7 @@ rather than by owning an integration.
   enabled.
 - The skill may mature into a reusable methodology or automation capability,
   but only through that evidence-gated path.
-- Broaden generic coverage one workflow at a time: prove inspection and release
+- Broaden generic coverage one workflow at a time: prove inspection and distribution-output
   evidence on independent repositories before adding authoring/content-model,
   theme-override, or language-selector guidance.
 
@@ -98,7 +98,7 @@ A workflow is ready to keep when it demonstrates all of the following:
   embeds, CSS/theme overrides, landing-page behavior, and base paths.
   Accessibility evidence must distinguish static inspection from browser or
   assistive-technology testing.
-- **Release discoverability:** when an explicit release review is requested and
+- **Distribution-output review:** when an explicit distribution-output review is requested and
   `site_url` is configured, inspect the generated sitemap and canonical URLs.
   This is output integrity evidence, not proof of indexing, hosting, or
   deployment success.

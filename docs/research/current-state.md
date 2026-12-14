@@ -110,7 +110,7 @@ commands, configuration, and supported features must be verified separately.
 The Zola evidence reinforces four rules for this project:
 
 - `skills-ref` conformance is a reproducible format gate only; pin its source
-  revision before release.
+  revision before distribution.
 - Structural checks, real-site behavior, host loading, and marketplace listing
   are separate evidence layers and must not be collapsed into one support
   claim.
@@ -128,7 +128,7 @@ their own real-site evidence.
 
 The Code Sigils blog is the primary real-world testbed for this skill. Its
 existing Zensical configuration and content exercise the components and
-maintenance boundaries that matter to the first release. This is stronger
+maintenance boundaries that matter to the first distribution. This is stronger
 evidence than speculative fixtures, so the first behavioral validation should
 run against the blog in an isolated branch or worktree. Synthetic fixtures
 should be added only when a real-site failure needs a smaller reproducible case.
