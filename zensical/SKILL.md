@@ -1,11 +1,11 @@
 ---
 name: zensical
-description: "Maintain, review, and validate Zensical sites and their source Markdown. Use for Zensical content, components, configuration, accessibility, and target-guided article revisions; exclude generic writing, SEO, frontend work, and autonomous publishing."
+description: "Maintain, review, upgrade, and validate Zensical static sites and their source Markdown. Use when working on a Zensical project (zensical.toml, zensical CLI, Zensical docs/components/config), including version upgrades/migrations, build or serve errors, Markdown components (admonitions, tabs, code blocks), navigation, theme/CSS/template customization, accessibility, RSS/feeds, or deploy/readiness checks. Not for generic writing, non-Zensical sites, SEO, frontend redesign, or autonomous publishing."
 license: MIT
 metadata:
   compatibility: "Requires filesystem and shell access; bundled checks require Python 3.10+ and Bash; Zensical is required for build validation; network is needed only for current documentation and external-link checks."
-  short-description: "Maintain Zensical sites and source content"
-  keywords: "zensical, static-site-generator, markdown, documentation-site, site-maintenance, content-components, accessibility"
+  short-description: "Maintain, upgrade, and validate Zensical sites"
+  keywords: "zensical, zensical.toml, static-site-generator, markdown, documentation-site, upgrade, migration, build, navigation, rss, accessibility, content-components"
   repository: "CodeSigils/zensical-skill"
   maintainers: "CodeSigils"
 ---
