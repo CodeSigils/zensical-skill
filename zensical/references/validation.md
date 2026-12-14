@@ -62,6 +62,12 @@ It does not prove that hosting, DNS, permissions, cache invalidation, or a
 remote workflow succeeded. Inspect CI status only when the user asks for
 deployment verification or the repository workflow makes it relevant.
 
+## Primary sources
+
+- [Create your site / build basics](https://zensical.org/docs/create-your-site/)
+- [Navigation and `site_url` / sitemap behavior](https://zensical.org/docs/setup/navigation/)
+- [Zensical documentation (commands/config reference)](https://zensical.org/docs/)
+
 Reviewed 2026-09-26 against Zensical 0.0.65. Re-check the matching row in
 [source-registry.md](source-registry.md) before relying on a version-sensitive
 detail here.
