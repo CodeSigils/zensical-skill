@@ -64,6 +64,14 @@ accessibility checks inside an admonition or tab review.
 For accessible names, keyboard behavior, contrast, and alternatives, also read
 [accessibility.md](accessibility.md).
 
+## Primary sources
+
+- [Admonitions](https://zensical.org/docs/authoring/admonitions/)
+- [Content tabs](https://zensical.org/docs/authoring/content-tabs/)
+- [Markdown compatibility](https://zensical.org/docs/authoring/markdown/)
+- [Navigation](https://zensical.org/docs/setup/navigation/)
+- [MDN `rel` attribute (`noopener`/`noreferrer`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel)
+
 Reviewed 2026-09-26 against Zensical 0.0.65. Re-check the matching row in
 [source-registry.md](source-registry.md) before relying on a version-sensitive
 detail here.
