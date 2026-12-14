@@ -9,15 +9,20 @@ This reference adds migration-specific observations after that method.
 
 ## Checklist
 
-1. Confirm the target version before changing files. Check the latest stable
-   package version from a primary package source such as
-   [PyPI project metadata](https://pypi.org/pypi/zensical/json) (or
-   `uv pip index versions zensical`), then read the matching
-   [GitHub releases/changelog](https://github.com/zensical/zensical/releases)
-   and the [upgrade guide](https://zensical.org/docs/upgrade/). Do not pick a
-   yanked or pre-release version unless the task explicitly calls for it. Note
-   any Python floor change, removed or renamed settings, changed defaults, and
-   new plugins.
+1. Confirm the target version before changing files (primary sources only; do
+   not guess from memory).
+
+   **Version check (primary sources):**
+   - PyPI metadata (latest stable/version metadata): `https://pypi.org/pypi/zensical/json`
+   - Local/index check (when `uv` is available): `uv pip index versions zensical`
+   - Release notes/changelog: `https://github.com/zensical/zensical/releases`
+   - Upgrade procedure: `https://zensical.org/docs/upgrade/`
+
+   Use the PyPI metadata or `uv pip index versions` result to pick the latest
+   stable version, then read the matching GitHub release notes and the upgrade
+   guide. Do not pick a yanked or pre-release version unless the task
+   explicitly calls for it. Note any Python floor change, removed or renamed
+   settings, changed defaults, and new plugins.
 2. Check the release channel. A pre-`1.0` step such as `0.0.x` to `0.1.x`
    crosses a minor boundary and may carry breaking changes. Treat behavior
    verified on an earlier release as needing revalidation, not as current.
