@@ -224,13 +224,15 @@ scripts/
 ├── check_readme_inventory.py        # README file trees against the repository
 └── run_scenarios.sh                 # isolated fixture runner
 AGENTS.md                            # maintainer change contract
+MAINTENANCE.md                       # CI/settings/Dependabot/merge runbook
 ruff.toml                            # narrow lint scope for the local checks
 LICENSE                              # MIT license
 SECURITY.md                          # reporting and payload boundaries
 ```
 
 The runtime payload is under `zensical/`. The `docs/` directory is maintainer
-context and is not loaded as part of the skill.
+context and is not loaded as part of the skill. Maintainer operations are in
+[MAINTENANCE.md](MAINTENANCE.md).
 
 ## Current state
 
@@ -252,7 +254,7 @@ authoritative evidence ledger for these status claims.
 - The repository is licensed under MIT and has a security reporting policy.
 - The initial workflows are acceptance-tested against the Code Sigils Zensical
   blog; its editorial conventions are not part of the portable payload.
-- The initial fixtures run through a lockfile-pinned Zensical `0.1.1`
+- The initial fixtures run through a lockfile-pinned Zensical `0.1.5`
   scenario environment (pin in
   [`tests/scenario-env/pyproject.toml`](tests/scenario-env/pyproject.toml)).
 - The scenario suite covers tab rendering, reproducible accessibility findings,

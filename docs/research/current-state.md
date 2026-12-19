@@ -77,7 +77,7 @@ commands, configuration, and supported features must be verified separately.
   entries apart from timestamps, and page differences limited to vendor
   assets, generator metadata, and upgraded markup. The explicit extension
   table matched the new defaults, with `anchor_linenums = false` kept.
-- The scenario environment pin is `0.1.1` in
+- The scenario environment pin is `0.1.5` in
   `tests/scenario-env/pyproject.toml`.
 
 ## Current evidence limits
@@ -86,7 +86,7 @@ commands, configuration, and supported features must be verified separately.
   pinned official `skills-ref` validator at agentskills commit
   `69ef37e9424c0a7ea9dd2293b559e43ec8176379`.
 - The initial fixture scenarios run in isolated temporary copies through the
-  committed, lockfile-pinned Zensical `0.1.1` scenario environment (pin in
+  committed, lockfile-pinned Zensical `0.1.5` scenario environment (pin in
   `tests/scenario-env/pyproject.toml`).
 - Three CI jobs are wired into the repository: the commit-message policy, the
   scenario suite, and a job running the instruction-contract self-test, the

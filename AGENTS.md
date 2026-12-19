@@ -73,20 +73,7 @@ observable drift shows that it would remove real maintenance work.
 
 ### Runtime distribution contract
 
-The repository's [zensical/](zensical/) directory is the canonical runtime
-payload. Installed copies are distribution artifacts, not a second source of
-truth. Do not assume a source commit updates an installed skill or a running
-host session.
-
-Checking installed-copy freshness is a standing task, not an optional extra.
-Before reporting any payload change as done, diff the payload against every
-installed copy you can locate on this machine and say plainly which files are
-stale. When the user works against an installed copy in the same session,
-refreshing it takes priority over finishing other work: a correct source tree
-that the active host never loads is not a delivered change. Refresh only the
-payload files, never the host's own configuration, and report exactly which
-files were copied. When no installed copy is in play, say so once and move on
-rather than refreshing speculatively.
+See [MAINTENANCE.md](MAINTENANCE.md#runtime-distribution--installed-copies). Canonical payload is [`zensical/`](zensical/); installed copies are distribution artifacts (not a second source of truth).
 
 ## Documentation contract
 
@@ -95,6 +82,9 @@ portable runtime payload lives only under `zensical/`. Before changing scope,
 workflow boundaries, source evidence, or distribution expectations, read
 [docs/README.md](docs/README.md) and the documents required by its reading
 matrix.
+
+For maintainer CI, branch-protection, Dependabot, and merge/update operations,
+read [MAINTENANCE.md](MAINTENANCE.md).
 
 The runtime's shared target-first method is owned by
 [`zensical/SKILL.md`](zensical/SKILL.md#shared-target-first-method). When
@@ -191,33 +181,9 @@ available, and report external-link freshness separately from local integrity.
 
 ### Repeated-value heuristic
 
-During review, notice repeated semantic values as possible duplication or drift
-smells. If a version, runner, operating system, path, SHA, feature flag, port,
-or similar value is repeated and should change together, recommend a visible,
-named canonical source. The count is a signal, not a doctrine: keep incidental
-literals, examples, prose, fixtures, and repetition that improves clarity.
-Report the evidence and trade-off before extracting anything.
+See [MAINTENANCE.md](MAINTENANCE.md#review-discipline) for the repeated-value/drift review heuristic (apply when reviewing; centralize only when values should change together).
 
-Use an imperative commit subject and include these body fields in every commit:
-
-```text
-what: Describe the files or behavior changed.
-why: Explain the user need, evidence, or design reason.
-```
-
-Run `python3 scripts/check_commit_messages.py HEAD` before handoff. To review a
-batch, pass a range such as `HEAD~5..HEAD`. The checker enforces a subject of
-at most 72 characters plus non-empty `what:` and `why:` fields; add validation
-details when they affect confidence or future maintenance.
-
-Do not keep a changelog file. User-facing history lives in the git commit
-body: record user-visible or maintainer-significant changes there, in the
-`what:` and `why:` fields the commit policy already requires, and use the
-subject line as the one-line summary a reader would need. A separate changelog
-was removed because it duplicated the commit log,
-drifted from it, and grew without changing a decision. Research records,
-decisions, and reports still hold detailed rationale; use those, not a running
-list.
+Commit format and changelog policy: [MAINTENANCE.md](MAINTENANCE.md#commit-format).
 
 ### Runtime source-registry boundary
 
@@ -233,58 +199,15 @@ and historical evidence in [docs/research/index.md](docs/research/index.md),
 
 ### Local check contract
 
-Every script under `scripts/` and `zensical/scripts/` returns the same three
-codes, so a caller can tell a finding from a broken environment without parsing
-prose: `0` clean, `1` findings, `2` the check could not run. A check must not
-exit `1` for an environmental problem, and must not let a subprocess failure
-escape as a traceback. When adding a check, follow the existing scripts rather
-than inventing a new convention.
-
-Before handoff, run the check that covers what changed: `bash
-scripts/run_scenarios.sh` for payload rendering or scenario-environment
-changes, `python3 scripts/check_readme_inventory.py` after a payload tree
-change, `python3 zensical/scripts/check_instruction_contract.py --self-test`
-after an instruction change, and `bash zensical/scripts/check_site_hygiene.sh
-.` before a commit.
+See [MAINTENANCE.md](MAINTENANCE.md#local-validation) for the canonical local/CI check commands and exit-code contract.
 
 ### Commit-message enforcement
 
-Enable the tracked local hooks once per clone so non-compliant messages fail
-before they are created:
+See [MAINTENANCE.md](MAINTENANCE.md#local-setup-once-per-clone) and [MAINTENANCE.md](MAINTENANCE.md#local-validation) for hook setup and the required commit-message check procedure.
 
-```bash
-git config core.hooksPath .githooks
-git config commit.template .gitmessage
-```
+### Review discipline
 
-`.githooks/commit-msg` rejects commits missing a non-empty `what:` and `why:`
-field or a valid subject. CI (`scripts/check_commit_messages.py`) remains the
-backstop, but the local hook prevents bad hashes from being created or shared.
-Run `python3 scripts/check_commit_messages.py HEAD` (or the intended range)
-before handoff/push; treat this as mandatory. Do not use `--amend`/force-push to
-"fix" a message after it has been pushed to a protected/shared branch—published
-commits are effectively immutable there; prefer a compliant commit on an
-unmerged branch/PR. If a rewrite is rejected, sync to the remote tip (e.g.
-`git fetch origin && git reset --hard origin/main`) rather than keeping a
-diverged rewritten history.
-
-### Separate environmental failure from repository failure
-
-Before treating a failed command as a finding about the repository, rule out the
-reviewer's own environment: an unavailable network, an unwritable temporary
-directory, a missing binary, or a sandbox restriction. Compare the configured CI
-workflow before concluding the repository is at fault. Report a command that
-could not run as an environment limit, not as a defect, and do not spend
-another pass retrying the same unavailable capability.
-
-### Review budget
-
-Default to one discovery pass and one post-fix verification pass. The
-verification pass checks the applied fixes and looks for regressions the fixes
-introduced. Continue past those two only when verification exposes a new,
-concrete behavioral risk. Do not repeat an unchanged review to seek more
-confidence: reasoning that changed no decision belongs in the commit body, the
-same rule the documentation admission gate applies to new documents.
+See [MAINTENANCE.md](MAINTENANCE.md#review-discipline) for environment-failure separation, review budget, and repeated-value heuristic.
 
 ## Change boundaries
 
