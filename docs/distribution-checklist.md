@@ -150,8 +150,8 @@ The handoff must include the source ref, validation commands and outcomes,
 host matrix, marketplace status, known limitations, and the next review trigger
 (for example, a Zensical upgrade or provider contract change). A minimal
 validation gate (`validate.yml`) runs on push and pull request. It has three
-jobs: the commit-message policy check, the shared scenario suite, and a job
-running the instruction-contract self-test, the site-hygiene preflight, the
-README inventory self-test, the README inventory check, and `ruff check .`.
+jobs: the commit-message policy check, the shared scenario suite, and
+`payload-checks` (instruction/runtime contract self-tests and checks, site
+hygiene, README inventory self-test/check, and `uvx ruff@0.15.16 check .`).
 GitHub Releases are not part of this repository's distribution workflow.
 Whether to add semver tags remains a future maintainer decision.
