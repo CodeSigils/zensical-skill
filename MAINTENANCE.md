@@ -97,6 +97,7 @@ Triage is read-only. Merge/push is delivery and requires explicit human authoriz
 - Never push directly to `main` by habit for normal work; use a branch + PR. Do not commit/push/publish/deploy without explicit user authorization (AGENTS).
 - Before push/merge, inspect `git status`, branch/upstream, PR checks, and merge state. Do not merge on stale-green assumptions; re-check after base moves.
 - After an authorized merge, sync local `main` with `origin/main`, confirm the merged branch is deleted (remote auto-delete enabled; delete local only when safely merged), `git fetch --prune`, and report final `git status --short --branch`.
+- **Stale merged-branch audit (periodic/when branches accumulate):** run `git branch -vv --all`; for each non-default candidate confirm merged PR/host evidence or that its tip is an ancestor of updated `main`. Delete only confirmed-merged local branches (`git branch -d`; `-D` only with explicit evidence). Delete matching remote branches only when policy allows and merge evidence is recorded, then `git fetch --prune`. Never delete unmerged/ambiguous/active branches.
 
 ## Review discipline
 
