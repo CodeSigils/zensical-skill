@@ -443,6 +443,8 @@ minimal scope, rendered confidence, and an honest handoff.
 - [x] Clarify proportionate HTML-media semantics and intentional new-tab link
   privacy/security review without turning either into a universal rewrite or
   an unproven fixture requirement.
+- [x] Check [linked screenshots and animated walkthroughs](research/index.md#a-worked-example-across-notes-prose-and-screenshots-2026-12-29)
+  against the built and deployed files. Browser playback remains a separate check.
 
 **Exit condition:** a target-used component can be inspected, changed only with
 authorization, and checked in rendered output without importing another site's

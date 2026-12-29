@@ -27,6 +27,26 @@ This reference adds media-specific observations after that method.
 - For light/dark image pairs, verify both variants and ensure that the
   lightbox does not incorrectly combine them into one gallery.
 
+## Screenshots and animated walkthroughs
+
+Show the state readers need to recognize beside the step that produces it.
+Use disposable example data for new captures. Inspect the whole frame,
+including window titles, paths, notifications and completion menus, for
+personal information. Check that the important text is legible at article
+width. Where needed, link to the full-size image and describe the relevant
+change in the caption.
+
+For a sequence, check intermediate states as well as the first and last
+frames. A result list can expose private data for a single frame. Keep the
+instructions usable with motion off. For a longer demonstration, consider a
+still with a clearly labelled link to the animation or a player with controls.
+
+Inspect the built asset itself. An animated PNG can have a `.png` suffix,
+and an image conversion can silently retain only the first frame. Decode
+the output to check the frame sequence, timing and repeat behavior. Verify
+links to animations as well as embedded images. Report browser playback
+separately from file checks.
+
 ## Performance baseline
 
 - Whenever adding a photograph or other content raster image, inspect its
