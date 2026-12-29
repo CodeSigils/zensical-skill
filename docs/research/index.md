@@ -1375,3 +1375,25 @@ evidence. A local path is unusable guidance on a public repository and
 exposes the maintainer's directory layout, which is not part of the project's
 evidence. Standard temporary locations such as `/tmp` were left alone because
 they are portable and do not identify a person's machine.
+
+## A worked example across notes, prose and screenshots (2026-12-29)
+
+The first [Markdown article](https://github.com/CodeSigils/CodeSigils.github.io/pull/16)
+kept the author's experience but lost much of the source tutorial's practical
+value. The [guide revision](https://github.com/CodeSigils/CodeSigils.github.io/pull/17)
+restored the key tables and a practice document. Running the example showed
+why its starting state matters. Editing the command in the note adds another
+match to the later search. The text explains both outcomes.
+
+The [illustrated revision](https://github.com/CodeSigils/CodeSigils.github.io/pull/18)
+used the original practice document. The search went from four matches to
+three to one. The clean build contained five linked stills and two linked
+animations. Decoding each animation confirmed seven two-second frames and
+one play. All seven deployed assets matched the built files byte for byte.
+This verified file delivery. Browser playback and narrow-screen legibility
+were not tested.
+
+The existing [form-fit check](../../zensical/references/article-review.md#form-fit-check)
+and [media review](../../zensical/references/media.md#screenshots-and-animated-walkthroughs)
+now cover these decisions. This case does not establish a general requirement
+for tables or demonstrations in field notes.

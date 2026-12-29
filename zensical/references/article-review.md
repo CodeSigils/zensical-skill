@@ -54,6 +54,20 @@ one. Do not give a reference page an invented scene or give a field note a
 generic documentation skeleton. Record the chosen form and the reason for any
 shape recommendation in the review report.
 
+When adapting working notes, check the draft against the reader's task.
+If the reader came to repeat a procedure, can they try it from the article
+alone? Keep the starting example, the action and an observable result
+together. Preserve a lookup table if readers will need it mid-task. Label
+local shortcuts alongside the defaults and show how to get the same result
+without the customization when possible. Keep private notes separate from
+the publishable example unless the user asks to edit them.
+
+Try a copy of the rendered example when practical. A copied command can lose
+a delimiter or depend on an earlier edit. Check that the instructions and
+any [screenshots](media.md#screenshots-and-animated-walkthroughs) agree on
+the starting state. Distinguish a result you reproduced from an explanation
+you inferred, especially for performance claims.
+
 ## Evidence-led field notes
 
 When the target's guidance and the article form call for a field note,
